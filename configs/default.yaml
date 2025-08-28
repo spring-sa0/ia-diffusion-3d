@@ -1,0 +1,43 @@
+# ================================
+# Configuration principale Hydra
+# ================================
+
+seed: 42
+
+paths:
+  data_root: data/oasis2_nifti
+  splits_dir: data/splits
+  outputs: outputs
+  ckpt_dir: models
+
+data:
+  patch_size: [64, 64, 64]      # Taille des patchs 3D
+  patch_stride: [32, 32, 32]
+  num_workers: 8
+  batch_size: 2
+  cache_rate: 0.2
+  a_min: 0.0
+  a_max: 99.5                   # Normalisation (percentile clip)
+
+trainer:
+  max_epochs: 200
+  precision: 16-mixed
+  gradient_clip_val: 1.0
+  devices: 1
+  accelerator: auto
+  log_every_n_steps: 5
+
+optim:
+  lr: 1e-4
+  weight_decay: 1e-5
+
+diffusion:
+  timesteps: 1000               # nombre d’étapes DDPM
+  beta_start: 1e-4
+  beta_end: 0.02
+
+model:
+  in_channels: 1
+  base_channels: 64
+  channel_multipliers: [1, 2, 4, 8]   # U-Net 3D
+  num_res_blocks: 2
